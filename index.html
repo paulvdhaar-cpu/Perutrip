@@ -7,10 +7,6 @@
 <meta name="description" content="Drie routes door Peru voor 6 mannen. 29 oktober – 6 november 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-
-<!-- Unsplash photo preloads for key hero images -->
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1600&q=80&fit=crop&auto=format">
-
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -22,11 +18,10 @@
 html{scroll-behavior:smooth}
 body{background:var(--dark);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
 
-/* HERO */
 .hero{height:100vh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 35%;opacity:.45;animation:hzoom 22s ease-in-out infinite alternate}
-@keyframes hzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
-.hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,11,9,.25) 0%,rgba(12,11,9,.05) 40%,rgba(12,11,9,.9) 85%,var(--dark) 100%)}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.45;animation:hzoom 22s ease-in-out infinite alternate}
+@keyframes hzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,11,9,.2) 0%,rgba(12,11,9,.05) 40%,rgba(12,11,9,.9) 85%,var(--dark) 100%)}
 .hero-content{position:relative;z-index:1;padding:0 1.5rem}
 .hero-eye{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;animation:fup .8s .3s forwards}
 .hero-title{font-family:var(--serif);font-size:clamp(52px,9vw,118px);font-weight:300;line-height:.92;margin-bottom:1.5rem;opacity:0;animation:fup .8s .5s forwards}
@@ -41,7 +36,6 @@ body{background:var(--dark);color:var(--text);font-family:var(--sans);font-weigh
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
 @keyframes fup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 
-/* NAV */
 .nav-sticky{position:sticky;top:0;z-index:100;background:rgba(12,11,9,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--gold-dim)}
 .nav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:56px}
 .nav-logo{font-family:var(--serif);font-size:18px;color:var(--gold);letter-spacing:.04em;flex-shrink:0}
@@ -53,23 +47,21 @@ body{background:var(--dark);color:var(--text);font-family:var(--sans);font-weigh
 .nav-tab.active{color:var(--gold)}
 .nav-tab.active::after{transform:scaleX(1)}
 
-/* HAMBURGER */
-.hamburger{display:none;flex-direction:column;justify-content:center;gap:6px;cursor:pointer;background:none;border:none;padding:0;width:36px;height:36px}
-.hamburger span{display:block;width:22px;height:1.5px;background:var(--gold);border-radius:1px;transition:all .3s ease;transform-origin:center}
-.hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
-.hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.hamburger{visibility:hidden;pointer-events:none;flex-direction:column;justify-content:center;gap:6px;cursor:pointer;background:none;border:none;padding:8px 0;width:40px;height:44px;flex-shrink:0;-webkit-tap-highlight-color:transparent;display:flex}
+.hamburger span{display:block;width:22px;height:2px;background:var(--gold);border-radius:1px;transition:transform .3s ease, opacity .3s ease;transform-origin:center}
+.hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 .mobile-menu{display:none;flex-direction:column;background:var(--dark-2);border-top:1px solid var(--gold-dim)}
 .mobile-menu.open{display:flex}
-.mobile-tab{padding:1rem 2rem;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);cursor:pointer;border:none;background:none;font-family:var(--sans);font-weight:400;text-align:left;border-bottom:1px solid rgba(201,169,110,.07);transition:color .2s}
+.mobile-tab{display:block;width:100%;padding:1.1rem 2rem;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);cursor:pointer;border:none;background:none;font-family:var(--sans);font-weight:400;text-align:left;border-bottom:1px solid rgba(201,169,110,.08);transition:background .15s, color .2s;-webkit-tap-highlight-color:transparent;min-height:52px}
+.mobile-tab:active{background:var(--dark-3)}
 .mobile-tab:last-child{border-bottom:none}
 .mobile-tab.active{color:var(--gold)}
 
-/* SECTIONS */
 .route-section{display:none}
 .route-section.active{display:block}
 
-/* WEATHER */
 .weather-banner{background:var(--dark-3);border-bottom:1px solid var(--gold-dim);padding:1.5rem 2rem}
 .weather-banner-inner{max-width:1140px;margin:0 auto}
 .weather-label{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--text-dim);margin-bottom:1rem}
@@ -81,7 +73,6 @@ body{background:var(--dark);color:var(--text);font-family:var(--sans);font-weigh
 .wt small{font-size:12px;color:var(--text-dim);font-family:var(--sans)}
 .wc{font-size:11px;color:var(--text-dim);margin-top:.2rem;line-height:1.4}
 
-/* ROUTE HERO */
 .route-hero{height:72vh;min-height:400px;position:relative;overflow:hidden;display:flex;align-items:flex-end}
 .rh-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 10s ease}
 .route-hero:hover .rh-img{transform:scale(1.04)}
@@ -92,7 +83,6 @@ body{background:var(--dark);color:var(--text);font-family:var(--sans);font-weigh
 .route-name em{font-style:italic;color:var(--gold-light)}
 .route-tagline{font-size:14px;color:var(--text-muted);max-width:500px;line-height:1.7}
 
-/* OVERVIEW */
 .overview-strip{background:var(--dark-2);border-bottom:1px solid var(--gold-dim)}
 .ov-grid{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .ov-cell{padding:1.5rem 2rem;border-right:1px solid var(--gold-dim)}
@@ -101,7 +91,6 @@ body{background:var(--dark);color:var(--text);font-family:var(--sans);font-weigh
 .ov-val{font-family:var(--serif);font-size:17px;font-weight:300;line-height:1.5}
 .ov-val small{font-size:12px;font-family:var(--sans);color:var(--text-muted)}
 
-/* BODY */
 .route-body{max-width:1140px;margin:0 auto;padding:0 2rem 5rem}
 .day-item{display:grid;grid-template-columns:64px 1fr;padding:2.75rem 0;border-top:1px solid rgba(255,255,255,.05)}
 .day-item:first-child{border-top:none;padding-top:3rem}
@@ -119,22 +108,21 @@ body{background:var(--dark);color:var(--text);font-family:var(--sans);font-weigh
 .tag.wi{border-color:rgba(160,200,120,.3);color:#A8D878}
 
 /* PHOTO GRID */
-.photo-row{display:grid;gap:5px;margin-bottom:1.5rem;max-width:720px}
+.photo-row{display:grid;gap:5px;margin-bottom:1.5rem;max-width:100%;width:100%}
 .photo-row.one{grid-template-columns:1fr}
 .photo-row.two{grid-template-columns:1fr 1fr}
-.photo-row.three{grid-template-columns:3fr 2fr 2fr}
-.ph{position:relative;overflow:hidden;background:var(--dark-4)}
-.ph img{width:100%;object-fit:cover;display:block;transition:transform 8s ease}
-.photo-row.one .ph img{height:300px}
-.photo-row.two .ph img{height:240px}
-.photo-row.three .ph img{height:240px}
+.photo-row.three{grid-template-columns:3fr 2fr}
+.ph{position:relative;overflow:hidden;background:var(--dark-4);width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 8s ease}
+.photo-row.one .ph{height:300px}
+.photo-row.two .ph{height:240px}
+.photo-row.three .ph{height:240px}
 .ph:hover img{transform:scale(1.05)}
 .ph-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,11,9,.88) 0%,transparent 58%)}
 .ph-cap{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.25rem}
 .ph-tag{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
 .ph-title{font-family:var(--serif);font-size:16px;font-weight:300;font-style:italic;color:var(--text);line-height:1.3}
-.ph-sub{font-size:10px;color:var(--text-muted);margin-top:.2rem}
-/* Small photos in a grid: no overlay/caption, just image */
+.ph-sub{font-size:11px;color:var(--text-muted);margin-top:.2rem}
 .ph.bare .ph-overlay,.ph.bare .ph-cap{display:none}
 
 /* HOTEL CARD */
@@ -159,7 +147,7 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
 
 @media(max-width:768px){
   .nav-tabs{display:none}
-  .hamburger{display:flex}
+  .hamburger{visibility:visible;pointer-events:auto}
   .nav-inner{padding:0 1.25rem}
   .rh-content{padding:2rem 1.25rem}
   .ov-grid{grid-template-columns:1fr 1fr}
@@ -170,10 +158,8 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
   .hotel-img img{height:200px}
   .route-body{padding:0 1.25rem 3rem}
   .day-item{grid-template-columns:52px 1fr}
-  .photo-row.three{grid-template-columns:1fr 1fr}
-  .photo-row.three .ph:first-child{grid-column:1/-1}
-  .photo-row.two .ph img,.photo-row.three .ph img{height:190px}
-  .photo-row.one .ph img{height:220px}
+  .photo-row.two .ph,.photo-row.three .ph{height:200px}
+  .photo-row.one .ph{height:220px}
   .weather-banner{padding:1.25rem}
   .weather-city{min-width:120px;padding-right:1rem;margin-right:1rem}
   .day-loc{font-size:20px}
@@ -184,7 +170,7 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
   .ov-cell{border-right:none!important;border-bottom:1px solid var(--gold-dim);padding:1rem 1.25rem}
   .ov-cell:last-child{border-bottom:none}
   .photo-row.two,.photo-row.three{grid-template-columns:1fr}
-  .photo-row.three .ph:first-child{grid-column:auto}
+  .photo-row.two .ph,.photo-row.three .ph{height:220px}
   .weather-city{border-right:none;min-width:calc(50% - .5rem)}
   .route-name{font-size:clamp(28px,9vw,48px)}
 }
@@ -192,9 +178,9 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
 </head>
 <body>
 
-<!-- HERO — Sacred Valley, Peru (Willian Justen de Vasconcellos, Unsplash) -->
+<!-- HERO — Paracas kust -->
 <section class="hero">
-  <div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1526392060635-9d6019884377?w=1800&q=80&fit=crop&auto=format')"></div>
+  <div class="hero-bg" style="background-image:url('https://static.333travel.nl/web-images/06/2022/62a89c3539217/peru-paracas-national-reserve-kustlijn-2000.jpg')"></div>
   <div class="hero-grad"></div>
   <div class="hero-content">
     <p class="hero-eye">6 Hazen · 29 oktober – 6 november · Peru</p>
@@ -230,9 +216,9 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
 </nav>
 
 
-<!-- ═══════════════════════════════════════════
+<!-- ═══════════════════════════════════
      ROUTE I — WOESTIJN, KUST & NAZCA
-═══════════════════════════════════════════ -->
+═══════════════════════════════════ -->
 <section class="route-section active" id="r0">
 
 <div class="weather-banner"><div class="weather-banner-inner">
@@ -246,9 +232,8 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
   </div>
 </div></div>
 
-<!-- Paracas hero — Sander Lenaerts, Unsplash -->
 <div class="route-hero">
-  <div class="rh-img" style="background-image:url('https://images.unsplash.com/photo-1531761535209-180857e39602?w=1800&q=80&fit=crop&auto=format')"></div>
+  <div class="rh-img" style="background-image:url('https://static.333travel.nl/web-images/06/2022/62a89c3539217/peru-paracas-national-reserve-kustlijn-2000.jpg')"></div>
   <div class="rh-overlay"></div>
   <div class="rh-content">
     <p class="route-number">Route I</p>
@@ -271,19 +256,18 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div>
       <h3 class="day-loc">Lima — <em>Aankomst &amp; De Stad</em></h3>
       <p class="day-desc">Donderdag 29 oktober landing om 18:10. Verblijf bij de Limense vriend. Vrijdag: Callao Monumental (herontdekte havenbuurt vol street art, nauwelijks toeristen) en Larco Museum.</p>
-      <p class="day-desc">Middag: <strong>ceviche workshop bij La Mar</strong> — een echte chef leert hoe leche de tigre werkt. Avond: diner bij <strong>Central</strong>, jarenlang #1 van Latijns-Amerika. Reserveer maanden van tevoren.</p>
+      <p class="day-desc">Middag: <strong>ceviche workshop bij La Mar</strong>. Avond: diner bij <strong>Central</strong>, jarenlang #1 van Latijns-Amerika. Reserveer maanden van tevoren.</p>
       <div class="day-tags"><span class="tag fo">Ceviche workshop · La Mar</span><span class="tag fo">Diner · Central (#1 LatAm)</span><span class="tag">Verblijf bij vriend</span></div>
-      <!-- Lima: drone kliffen Miraflores + Plaza Mayor -->
       <div class="photo-row two">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1601233749202-5e71f1cd1b89?w=700&q=80&fit=crop&auto=format" alt="Lima Miraflores kliffen" loading="lazy">
+          <img src="https://www.peruforless.com/_next/image?url=https%3A%2F%2Fwww.peruforless.com%2Fimages%2Ftop-picture-2.jpg&w=3840&q=75" alt="Lima Miraflores" loading="lazy">
           <div class="ph-overlay"></div>
           <div class="ph-cap"><div class="ph-tag">Lima — Miraflores</div><div class="ph-title">Kliffen en koloniale villa's boven de Stille Oceaan</div></div>
         </div>
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1583416750470-965b2707b355?w=700&q=80&fit=crop&auto=format" alt="Lima centrum" loading="lazy">
+          <img src="https://nomadicfoodist.com/wp-content/uploads/2022/10/Maido-Restaurant-Review-6.jpg" alt="Lima fine dining" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Lima — Centrum</div><div class="ph-title">Koloniale architectuur, beste eetscene van LatAm</div></div>
+          <div class="ph-cap"><div class="ph-tag">Lima — Gastronomie</div><div class="ph-title">Lima is de culinaire hoofdstad van Zuid-Amerika</div></div>
         </div>
       </div>
     </div>
@@ -295,23 +279,21 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
       <h3 class="day-loc">Paracas — <em>Woestijn aan Zee</em></h3>
       <p class="day-desc">Vier uur bus langs de kust. Rode kliffen die direct in de oceaan vallen. Dag 3: boot naar de Islas Ballestas voor pinguïns, zeehonden en duizenden zeevogels. Dag 4: Reserva Nacional Paracas per buggy — vrijwel leeg, absurd mooi.</p>
       <div class="day-tags"><span class="tag wi">Islas Ballestas · pinguïns &amp; zeehonden</span><span class="tag">Buggy door de reserva</span></div>
-      <!-- Paracas: kust + wildlife -->
-      <div class="photo-row three">
+      <div class="photo-row two">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=700&q=80&fit=crop&auto=format" alt="Paracas rode kliffen oceaan" loading="lazy">
+          <img src="https://static.333travel.nl/web-images/06/2022/62a89c3539217/peru-paracas-national-reserve-kustlijn-2000.jpg" alt="Paracas rode kliffen" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Paracas — Reserva Nacional</div><div class="ph-title">Rode kliffen op de rand van de Stille Oceaan</div><div class="ph-sub">Vrijwel geen toeristen · Absurd mooi</div></div>
+          <div class="ph-cap"><div class="ph-tag">Paracas — Reserva Nacional</div><div class="ph-title">Rode kliffen op de rand van de Stille Oceaan</div><div class="ph-sub">Vrijwel geen toeristen · IJl en indrukwekkend</div></div>
         </div>
-        <div class="ph bare">
-          <img src="https://images.unsplash.com/photo-1612160374-7e82b3ce93a8?w=500&q=80&fit=crop&auto=format" alt="Zeehonden Paracas Ballestas" loading="lazy">
-        </div>
-        <div class="ph bare">
-          <img src="https://images.unsplash.com/photo-1533574086375-df0e42a7dd6f?w=500&q=80&fit=crop&auto=format" alt="Paracas woestijn landschap" loading="lazy">
+        <div class="ph">
+          <img src="https://andinoperu.b-cdn.net/wp-content/uploads/2024/02/islas-ballestas-2.webp" alt="Islas Ballestas" loading="lazy">
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><div class="ph-tag">Islas Ballestas</div><div class="ph-title">Pinguïns, zeehonden en zeevogels in aantallen die je niet voor mogelijk houdt</div></div>
         </div>
       </div>
       <a class="hotel-card" href="https://www.booking.com/hotel/pe/aranwa-paracas-resort-amp-spa.html" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=440&q=80&fit=crop&auto=format" alt="Aranwa Paracas Resort pool" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/668142639.jpg?k=9c3bf9ac21f887ada374bd666a5f97b18b585859b8692ac75be981b80741970e&o=" alt="Aranwa Paracas Resort" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Paracas · 2 nachten</div>
             <div class="h-name">Aranwa Paracas Resort &amp; Spa</div>
@@ -329,29 +311,23 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">5</div></div>
     <div>
       <h3 class="day-loc">Huacachina — <em>De Oase</em></h3>
-      <p class="day-desc">1.5u bus. Een turquoise meer omgeven door duinen van honderd meter hoog. Dune buggies en sandboarden. Zonsondergang op de top van de duin — de Stille Oceaan zichtbaar in de verte.</p>
+      <p class="day-desc">1.5u bus. Een turquoise meer omgeven door duinen van honderd meter hoog, midden in de woestijn. Dune buggies en sandboarden. Zonsondergang op de top van de duin.</p>
       <div class="day-tags"><span class="tag">Sandboarden</span><span class="tag">Dune buggy</span><span class="tag">Luxe glamping</span></div>
-      <!-- Huacachina: oase + duinen -->
-      <div class="photo-row two">
+      <div class="photo-row one">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1547558902-c9cc3389f0f5?w=700&q=80&fit=crop&auto=format" alt="Huacachina oase duinen" loading="lazy">
+          <img src="https://travelbuddiesperu.com/wp-content/uploads/2024/08/Huacachina-Tour-From-Lima.jpg" alt="Huacachina oase" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Huacachina — Ica woestijn</div><div class="ph-title">De enige natuurlijke oase van Zuid-Amerika</div><div class="ph-sub">Omringd door duinen van 100m hoog</div></div>
-        </div>
-        <div class="ph">
-          <img src="https://images.unsplash.com/photo-1568402102990-bc541580b59f?w=700&q=80&fit=crop&auto=format" alt="Huacachina dune buggy" loading="lazy">
-          <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Huacachina — Avontuur</div><div class="ph-title">Buggy's en sandboarden bij zonsondergang</div></div>
+          <div class="ph-cap"><div class="ph-tag">Huacachina — Ica woestijn</div><div class="ph-title">De enige natuurlijke oase van Zuid-Amerika, omringd door duinen van 100m hoog</div><div class="ph-sub">Sandboarden · Dune buggies · Zonsondergang op de top</div></div>
         </div>
       </div>
       <a class="hotel-card" href="https://www.booking.com/hotel/pe/desert-nights-camp-huacachina.html" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=440&q=80&fit=crop&auto=format" alt="Desert Nights Camp glamping" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/557626431.jpg?k=fdffaf1cfa5cd7cf159ee11f2506c03f8d4ba3f22d7b4281db683120313cbbe7&o=" alt="Desert Nights Camp" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Huacachina · 1 nacht</div>
             <div class="h-name">Desert Nights Camp</div>
             <div class="h-stars">★★★★</div>
-            <div class="h-desc">Luxe geodetische tenten direct aan de oase, echte bedden, airco, bar met duin-uitzicht.</div>
+            <div class="h-desc">Luxe geodetische tenten aan de oase, echte bedden, airco en een bar met duin-uitzicht. Eén nacht, voor altijd bijgebleven.</div>
             <div class="h-price">~€130 / tent / nacht</div>
             <div class="h-hint">Bekijk op Booking.com →</div>
           </div>
@@ -364,18 +340,13 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">6</div></div>
     <div>
       <h3 class="day-loc">Nazca — <em>45 Minuten boven het Mysterie</em></h3>
-      <p class="day-desc">1.5u bus naar Nazca. In een 6-persoons Cessna vlieg je 45 minuten over patronen zo groot dat je ze alleen vanuit de lucht ziet — de condor, de aap, de astronaut. Onverklaard, duizend jaar oud. Dan: woestijnbus naar Arequipa (~5u, een mooie rit).</p>
+      <p class="day-desc">1.5u bus naar Nazca. In een 6-persoons Cessna vlieg je 45 minuten over patronen zo groot dat je ze alleen vanuit de lucht ziet — de condor, de aap, de astronaut. Onverklaard, duizend jaar oud. Dan: woestijnbus naar Arequipa (~5u).</p>
       <div class="day-tags"><span class="tag fl">✈ Cessna rondvlucht ~€90 p.p.</span><span class="tag">Bus Nazca → Arequipa ~5u</span><span class="tag">UNESCO</span></div>
-      <div class="photo-row two">
+      <div class="photo-row one">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1574492490000-d7a8d6339f42?w=700&q=80&fit=crop&auto=format" alt="Nazca lijnen woestijn" loading="lazy">
+          <img src="https://www.machutravelperu.com/blog/wp-content/uploads/2018/03/how-were-the-nazca-lines-made-monkey.jpg" alt="Nazca lijnen aap vanuit de lucht" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Nazca — Woestijn</div><div class="ph-title">De lijnen liggen in een van de droogste woestijnen ter wereld</div></div>
-        </div>
-        <div class="ph">
-          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80&fit=crop&auto=format" alt="Nazca Peru vliegtuig" loading="lazy">
-          <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Nazca — Rondvlucht</div><div class="ph-title">45 minuten Cessna boven het grootste mysterie ter wereld</div></div>
+          <div class="ph-cap"><div class="ph-tag">Nazca — De Aap</div><div class="ph-title">45 minuten Cessna boven één van de grootste mysteries ter wereld</div><div class="ph-sub">Patronen tot 300m groot · UNESCO · Onverklaard</div></div>
         </div>
       </div>
     </div>
@@ -384,25 +355,31 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
   <div class="day-item">
     <div><div class="dn-lbl">Dag</div><div class="dn-val">7–8</div></div>
     <div>
-      <h3 class="day-loc">Arequipa &amp; Colca — <em>De Witte Stad &amp; Condors</em></h3>
-      <p class="day-desc">Arequipa: gebouwd van wit vulkanisch steen, de Misti-vulkaan (5.822m) aan de horizon. Dag 7: Santa Catalina klooster — een volledige stad achter kloostermuren, 400 jaar gesloten, vol kleurrijke straatjes. Beste pisco sours van Peru. Dag 8: dagtrip Colca Canyon.</p>
+      <h3 class="day-loc">Arequipa &amp; Colca — <em>Witte Stad &amp; Condors</em></h3>
+      <p class="day-desc">Arequipa: gebouwd van wit vulkanisch steen, de Misti-vulkaan aan de horizon. Dag 7: Santa Catalina klooster — een volledige stad achter kloostermuren, 400 jaar gesloten. Dag 8: dagtrip Colca Canyon — condors met 3m vleugelspanning op ooghoogte.</p>
       <div class="day-tags"><span class="tag hi">Colca Canyon dagtrip</span><span class="tag wi">Andescondors</span><span class="tag fo">Beste pisco sours van Peru</span></div>
-      <div class="photo-row three">
+      <div class="photo-row two">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=700&q=80&fit=crop&auto=format" alt="Arequipa Santa Catalina klooster" loading="lazy">
+          <img src="https://holeinthedonut.com/wp-content/uploads/2012/04/Peru-Arequipa-Monasterio-de-Santa-Catalina.jpg" alt="Santa Catalina klooster Arequipa" loading="lazy">
           <div class="ph-overlay"></div>
           <div class="ph-cap"><div class="ph-tag">Arequipa — Santa Catalina klooster</div><div class="ph-title">Een stad in een stad — 400 jaar gesloten voor de buitenwereld</div><div class="ph-sub">20.000m² · UNESCO · Kleurrijke straatjes</div></div>
         </div>
-        <div class="ph bare">
-          <img src="https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=500&q=80&fit=crop&auto=format" alt="Colca Canyon panorama" loading="lazy">
+        <div class="ph">
+          <img src="https://www.backpackadventures.org/wp-content/uploads/2017/04/IMG_7451-1024x768.jpg" alt="Colca Canyon panorama" loading="lazy">
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><div class="ph-tag">Colca Canyon</div><div class="ph-title">Twee keer zo diep als de Grand Canyon</div></div>
         </div>
-        <div class="ph bare">
-          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=500&q=80&fit=crop&auto=format" alt="Condor Andes Peru" loading="lazy">
+      </div>
+      <div class="photo-row one" style="margin-top:5px">
+        <div class="ph">
+          <img src="https://escapedtravel.com/wp-content/uploads/2019/07/colca-canyon-condors.jpg" alt="Condors Colca Canyon" loading="lazy">
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><div class="ph-tag">Cruz del Cóndor</div><div class="ph-title">Andescondors met 3m vleugelspanning stijgen op uit de diepte op ooghoogte</div></div>
         </div>
       </div>
       <a class="hotel-card" href="https://www.booking.com/hotel/pe/cirqa.html" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=440&q=80&fit=crop&auto=format" alt="Cirqa Hotel Arequipa" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://lh3.googleusercontent.com/p/AF1QipMG0XWc_hEt9SVZnU9oM1hnKPOFpSaFCLqv-pTm=s1360-w1360-h1020-rw" alt="Cirqa Hotel Arequipa" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Arequipa · 2 nachten</div>
             <div class="h-name">Cirqa Hotel Arequipa</div>
@@ -428,9 +405,9 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
 </section>
 
 
-<!-- ═══════════════════════════════════════════
+<!-- ═══════════════════════════════════════
      ROUTE II — BERGEN, SACRED VALLEY & COLCA
-═══════════════════════════════════════════ -->
+═══════════════════════════════════════ -->
 <section class="route-section" id="r1">
 
 <div class="weather-banner"><div class="weather-banner-inner">
@@ -444,9 +421,8 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
   </div>
 </div></div>
 
-<!-- Cusco hero — Plaza de Armas -->
 <div class="route-hero">
-  <div class="rh-img" style="background-image:url('https://images.unsplash.com/photo-1575561254952-42f3e3a3c11a?w=1800&q=80&fit=crop&auto=format')"></div>
+  <div class="rh-img" style="background-image:url('https://www.peruforless.com/_next/image?url=https%3A%2F%2Fwww.peruforless.com%2Fimages%2Fcusco-plaza.jpg&w=3840&q=75')"></div>
   <div class="rh-overlay"></div>
   <div class="rh-content">
     <p class="route-number">Route II</p>
@@ -468,8 +444,20 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">1–2</div></div>
     <div>
       <h3 class="day-loc">Lima — <em>Aankomst &amp; Nikkei Diner</em></h3>
-      <p class="day-desc">Landing 18:10, verblijf bij de vriend. Vrijdag: Callao Monumental en Larco Museum. Middag: <strong>ceviche workshop bij La Mar</strong>. Avond: <strong>Maido</strong> — Japans-Peruaanse Nikkei keuken van chef Mitsuharu Tsumura, jarenlang top 10 van de wereld.</p>
+      <p class="day-desc">Landing 18:10, verblijf bij de vriend. Vrijdag: Callao Monumental en Larco Museum. Middag: <strong>ceviche workshop bij La Mar</strong>. Avond: <strong>Maido</strong> — Japans-Peruaanse Nikkei keuken, jarenlang top 10 van de wereld.</p>
       <div class="day-tags"><span class="tag fo">Ceviche workshop · La Mar</span><span class="tag fo">Diner · Maido (top 10 wereld)</span><span class="tag">Verblijf bij vriend</span></div>
+      <div class="photo-row two">
+        <div class="ph">
+          <img src="https://www.peruforless.com/_next/image?url=https%3A%2F%2Fwww.peruforless.com%2Fimages%2Ftop-picture-2.jpg&w=3840&q=75" alt="Lima" loading="lazy">
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><div class="ph-tag">Lima</div><div class="ph-title">De culinaire hoofdstad van Zuid-Amerika</div></div>
+        </div>
+        <div class="ph">
+          <img src="https://nomadicfoodist.com/wp-content/uploads/2022/10/Maido-Restaurant-Review-6.jpg" alt="Maido restaurant Lima" loading="lazy">
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><div class="ph-tag">Lima — Maido restaurant</div><div class="ph-title">Top 10 ter wereld — Nikkei keuken op zijn best</div></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -477,23 +465,18 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">3</div></div>
     <div>
       <h3 class="day-loc">Cusco — <em>3.400m &amp; Acclimatiseren</em></h3>
-      <p class="day-desc">De vlucht duurt een uur, maar je lichaam heeft de rest van de dag nodig. 3.400 meter is serieus. Rustige wandeling door San Blas, coca-thee, Plaza de Armas bij zonsondergang. Vroeg slapen.</p>
+      <p class="day-desc">De vlucht duurt een uur, maar je lichaam heeft de rest van de dag nodig. Rustige wandeling door San Blas, coca-thee, Plaza de Armas bij zonsondergang. Vroeg slapen.</p>
       <div class="day-tags"><span class="tag fl">✈ Lima → Cusco ~€60 p.p.</span><span class="tag">San Blas wijk</span><span class="tag">Acclimatiseren verplicht</span></div>
-      <div class="photo-row two">
+      <div class="photo-row one">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1575561254952-42f3e3a3c11a?w=700&q=80&fit=crop&auto=format" alt="Cusco Plaza de Armas" loading="lazy">
+          <img src="https://www.peruforless.com/_next/image?url=https%3A%2F%2Fwww.peruforless.com%2Fimages%2Fcusco-plaza.jpg&w=3840&q=75" alt="Cusco Plaza de Armas" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Cusco — Plaza de Armas</div><div class="ph-title">De voormalige hoofdstad van het Inca-rijk, op 3.400m hoogte</div></div>
-        </div>
-        <div class="ph">
-          <img src="https://images.unsplash.com/photo-1559060017-8b9f4e93ad36?w=700&q=80&fit=crop&auto=format" alt="Cusco San Blas wijk" loading="lazy">
-          <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Cusco — San Blas</div><div class="ph-title">Inca-muren als fundament van koloniale huizen</div></div>
+          <div class="ph-cap"><div class="ph-tag">Cusco — Plaza de Armas</div><div class="ph-title">De voormalige hoofdstad van het Inca-rijk op 3.400m hoogte</div><div class="ph-sub">San Blas wijk · Coca-thee verplicht</div></div>
         </div>
       </div>
       <a class="hotel-card" href="https://www.booking.com/hotel/pe/inkaterra-la-casona.html" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1543968996-ee822b8176ba?w=440&q=80&fit=crop&auto=format" alt="Inkaterra La Casona Cusco" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/215981184.jpg?k=f228d1c1ae14db26d2113c284572d92e261dad0215affb02c2bffbe1c7c7cc1f&o=" alt="Inkaterra La Casona" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Cusco · 1 nacht</div>
             <div class="h-name">Inkaterra La Casona</div>
@@ -511,24 +494,23 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">4–5</div></div>
     <div>
       <h3 class="day-loc">Sacred Valley — <em>Moray, Maras &amp; Huchuy Qosqo</em></h3>
-      <p class="day-desc">Moray: perfecte cirkelterrassen waarvan niemand weet waarvoor ze dienden. Maras: duizenden roze zoutvlakjes in de berghelling, al duizend jaar in gebruik. Dag 5: hike naar Huchuy Qosqo — onbekende Inca-ruïnes hoog boven de vallei, panorama's die Machu Picchu overtreffen.</p>
+      <p class="day-desc">Moray: perfecte cirkelterrassen waarvan niemand weet waarvoor ze dienden. Maras: duizenden roze zoutvlakjes in de berghelling, al duizend jaar in gebruik. Dag 5: hike naar Huchuy Qosqo — panorama's die Machu Picchu overtreffen, bijna niemand.</p>
       <div class="day-tags"><span class="tag hi">Huchuy Qosqo hike</span><span class="tag">Moray terrassen</span><span class="tag">Maras zoutmijnen</span></div>
-      <div class="photo-row three">
+      <div class="photo-row two">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1583297961249-4e61e72b4b5e?w=700&q=80&fit=crop&auto=format" alt="Moray Inca terrassen Sacred Valley" loading="lazy">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moray_Inca_Ruins_Peru.jpg?width=900" alt="Moray Inca terrassen" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Moray — Sacred Valley</div><div class="ph-title">Mysterieuze cirkelvormige Inca-terrassen, mogelijk de oudste experimentele landbouw ter wereld</div><div class="ph-sub">150m diep · Nauwelijks bezocht</div></div>
+          <div class="ph-cap"><div class="ph-tag">Moray — Sacred Valley</div><div class="ph-title">Mysterieuze cirkelvormige Inca-terrassen — mogelijk de oudste experimentele landbouw ter wereld</div><div class="ph-sub">Nauwelijks bezocht · 150m diep</div></div>
         </div>
-        <div class="ph bare">
-          <img src="https://images.unsplash.com/photo-1587301669167-b6c3b80f6e37?w=500&q=80&fit=crop&auto=format" alt="Maras zoutmijnen Sacred Valley" loading="lazy">
-        </div>
-        <div class="ph bare">
-          <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=500&q=80&fit=crop&auto=format" alt="Sacred Valley uitzicht" loading="lazy">
+        <div class="ph">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Salineras_de_Maras.jpg?width=900" alt="Maras zoutmijnen" loading="lazy">
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><div class="ph-tag">Maras — Zoutmijnen</div><div class="ph-title">Duizenden roze zoutvlakjes in de berghelling, al duizend jaar in gebruik</div></div>
         </div>
       </div>
       <a class="hotel-card" href="https://www.explora.com/sacred-valley-of-the-incas/" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=440&q=80&fit=crop&auto=format" alt="Explora Valle Sagrado lodge" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://assets.explora.com/app/uploads/2024/10/SacredValleyLodge27-copy-21-copia-2-100.jpg" alt="Explora Valle Sagrado" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Sacred Valley · 2 nachten</div>
             <div class="h-name">Explora Valle Sagrado</div>
@@ -546,16 +528,23 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">6</div></div>
     <div>
       <h3 class="day-loc">Arequipa — <em>De Witte Stad</em></h3>
-      <p class="day-desc">Een uur vliegen. Arequipa is gebouwd van sillar (wit vulkanisch steen), drie vulkanen aan de horizon. Santa Catalina klooster: een stad in een stad die vier eeuwen gesloten was. Avond: beste pisco sours van Peru.</p>
+      <p class="day-desc">Arequipa: gebouwd van sillar (wit vulkanisch steen), drie vulkanen aan de horizon. Santa Catalina klooster: een stad in een stad die vier eeuwen gesloten was. Avond: beste pisco sours van Peru.</p>
       <div class="day-tags"><span class="tag fl">✈ Cusco → Arequipa ~€70 p.p.</span><span class="tag">Santa Catalina klooster</span></div>
+      <div class="photo-row one">
+        <div class="ph">
+          <img src="https://holeinthedonut.com/wp-content/uploads/2012/04/Peru-Arequipa-Monasterio-de-Santa-Catalina.jpg" alt="Santa Catalina klooster" loading="lazy">
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><div class="ph-tag">Arequipa — Santa Catalina</div><div class="ph-title">Een stad in een stad, 400 jaar gesloten — nu open voor bezoekers</div></div>
+        </div>
+      </div>
       <a class="hotel-card" href="https://www.booking.com/hotel/pe/cirqa.html" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=440&q=80&fit=crop&auto=format" alt="Cirqa Arequipa" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://lh3.googleusercontent.com/p/AF1QipMG0XWc_hEt9SVZnU9oM1hnKPOFpSaFCLqv-pTm=s1360-w1360-h1020-rw" alt="Cirqa Hotel" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Arequipa · 1 nacht</div>
             <div class="h-name">Cirqa Hotel Arequipa</div>
             <div class="h-stars">★★★★★</div>
-            <div class="h-desc">Voormalig klooster uit 1540, rooftop met Misti-vulkaanzicht, Novoandina restaurant. Slechts 11 kamers.</div>
+            <div class="h-desc">Voormalig klooster uit 1540, rooftop met Misti-vulkaanzicht. Slechts 11 kamers.</div>
             <div class="h-price">~€140 / kamer / nacht</div>
             <div class="h-hint">Bekijk op Booking.com →</div>
           </div>
@@ -568,23 +557,23 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">7–8</div></div>
     <div>
       <h3 class="day-loc">Colca Canyon — <em>Diepste Canyon ter Wereld</em></h3>
-      <p class="day-desc">Dag 7: aankomst, avond op je casita-terras met privé hot tub en uitzicht de canyon in. Dag 8: Cruz del Cóndor bij zonsopkomst — Andescondors met 3m vleugelspanning stijgen op uit de diepte op ooghoogte.</p>
+      <p class="day-desc">Dag 7: aankomst, avond met privé hot tub boven de canyon. Dag 8: Cruz del Cóndor bij zonsopkomst — condors met 3m vleugelspanning stijgen op uit de diepte op ooghoogte langs de rotswand.</p>
       <div class="day-tags"><span class="tag hi">Canyon hike</span><span class="tag wi">Andescondors</span><span class="tag">Orient Express property</span></div>
       <div class="photo-row two">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1580502304784-8985b7eb7260?w=700&q=80&fit=crop&auto=format" alt="Colca Canyon panorama terraslandschap" loading="lazy">
+          <img src="https://www.backpackadventures.org/wp-content/uploads/2017/04/IMG_7451-1024x768.jpg" alt="Colca Canyon" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Colca Canyon — 3.270m diep</div><div class="ph-title">Twee keer zo diep als de Grand Canyon, terraslandschap van 1.000 jaar oud</div><div class="ph-sub">Condors op ooghoogte · Sangalle oase beneden</div></div>
+          <div class="ph-cap"><div class="ph-tag">Colca Canyon — 3.270m diep</div><div class="ph-title">Twee keer zo diep als de Grand Canyon</div><div class="ph-sub">Condors op ooghoogte · Sangalle oase beneden</div></div>
         </div>
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=700&q=80&fit=crop&auto=format" alt="Andescondor Colca Canyon" loading="lazy">
+          <img src="https://escapedtravel.com/wp-content/uploads/2019/07/colca-canyon-condors.jpg" alt="Condors Colca" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Cruz del Cóndor</div><div class="ph-title">3m vleugelspanning, stijgend op ooghoogte langs de rotswand</div></div>
+          <div class="ph-cap"><div class="ph-tag">Cruz del Cóndor</div><div class="ph-title">3m vleugelspanning, op ooghoogte langs de rotswand</div></div>
         </div>
       </div>
       <a class="hotel-card" href="https://www.booking.com/hotel/pe/las-casitas-del-colca.html" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=440&q=80&fit=crop&auto=format" alt="Las Casitas del Colca Orient Express" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://lh3.googleusercontent.com/proxy/TIh_ZSL-ZwNGmBcfJJmEV269N1KXRaC9J5FFM5VmxBc3kPJvzlRBeKpjEzRlqpkaXShbohNCazOG51L9-AmdLMNWHZ2g5yefE2A7KiChVDj-_XGbdM0ko1U0aMyGfUKXWHgtkzITHlNOFhTwdKj5AxaOT6cMf7Y=w160-h106-k-no" alt="Las Casitas del Colca" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Colca Canyon · 1 nacht</div>
             <div class="h-name">Las Casitas del Colca</div>
@@ -610,9 +599,9 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
 </section>
 
 
-<!-- ═══════════════════════════════════════════
+<!-- ═══════════════════════════════════════
      ROUTE III — JUNGLE, NAZCA & TITICACA
-═══════════════════════════════════════════ -->
+═══════════════════════════════════════ -->
 <section class="route-section" id="r2">
 
 <div class="weather-banner"><div class="weather-banner-inner">
@@ -625,9 +614,8 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
   </div>
 </div></div>
 
-<!-- Amazon hero -->
 <div class="route-hero">
-  <div class="rh-img" style="background-image:url('https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1800&q=80&fit=crop&auto=format')"></div>
+  <div class="rh-img" style="background-image:url('https://travelperuagency.com/wp-content/uploads/2024/08/Tambopata-Travel-Peru.webp')"></div>
   <div class="rh-overlay"></div>
   <div class="rh-content">
     <p class="route-number">Route III</p>
@@ -649,7 +637,7 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">1–2</div></div>
     <div>
       <h3 class="day-loc">Lima — <em>Aankomst &amp; Top-10 Diner</em></h3>
-      <p class="day-desc">Landing 18:10, verblijf bij de vriend. Vrijdag: Callao Monumental en Larco Museum. Middag: <strong>ceviche workshop</strong>. Avond: <strong>Central restaurant</strong>, het beste van Latijns-Amerika. Elke gang is een ecosysteem van een andere Peruaanse hoogte. Reserveer nú.</p>
+      <p class="day-desc">Landing 18:10, verblijf bij de vriend. Vrijdag: Callao Monumental en Larco Museum. Middag: <strong>ceviche workshop</strong>. Avond: <strong>Central restaurant</strong>, het beste van Latijns-Amerika. Reserveer nú.</p>
       <div class="day-tags"><span class="tag fo">Ceviche workshop</span><span class="tag fo">Diner · Central (#1 LatAm)</span><span class="tag">Verblijf bij vriend</span></div>
     </div>
   </div>
@@ -658,28 +646,28 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">3</div></div>
     <div>
       <h3 class="day-loc">Paracas &amp; Nazca — <em>Eilanden &amp; Lijnen</em></h3>
-      <p class="day-desc">Vroeg: bus naar Paracas (4u) en boot naar de Islas Ballestas. Middag: door naar Nazca voor de rondvlucht — 45 minuten Cessna boven de onverklaarbare lijnen. Avond in Paracas.</p>
+      <p class="day-desc">Vroeg: bus naar Paracas (4u) en boot naar de Islas Ballestas. Middag: door naar Nazca voor de rondvlucht — 45 minuten Cessna. Avond in Paracas bij het Aranwa Resort.</p>
       <div class="day-tags"><span class="tag fl">✈ Cessna rondvlucht Nazca ~€90 p.p.</span><span class="tag wi">Islas Ballestas · pinguïns</span></div>
       <div class="photo-row two">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?w=700&q=80&fit=crop&auto=format" alt="Paracas kust" loading="lazy">
+          <img src="https://static.333travel.nl/web-images/06/2022/62a89c3539217/peru-paracas-national-reserve-kustlijn-2000.jpg" alt="Paracas kust" loading="lazy">
           <div class="ph-overlay"></div>
           <div class="ph-cap"><div class="ph-tag">Paracas — Kust</div><div class="ph-title">Rode kliffen op de rand van de Stille Oceaan</div></div>
         </div>
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1612160374-7e82b3ce93a8?w=700&q=80&fit=crop&auto=format" alt="Islas Ballestas wildlife" loading="lazy">
+          <img src="https://andinoperu.b-cdn.net/wp-content/uploads/2024/02/islas-ballestas-2.webp" alt="Islas Ballestas" loading="lazy">
           <div class="ph-overlay"></div>
           <div class="ph-cap"><div class="ph-tag">Islas Ballestas</div><div class="ph-title">Pinguïns, zeehonden en zeevogels in aantallen die je niet voor mogelijk houdt</div></div>
         </div>
       </div>
       <a class="hotel-card" href="https://www.booking.com/hotel/pe/aranwa-paracas-resort-amp-spa.html" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=440&q=80&fit=crop&auto=format" alt="Aranwa Paracas" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/668142639.jpg?k=9c3bf9ac21f887ada374bd666a5f97b18b585859b8692ac75be981b80741970e&o=" alt="Aranwa Paracas" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Paracas · 1 nacht</div>
             <div class="h-name">Aranwa Paracas Resort</div>
             <div class="h-stars">★★★★★</div>
-            <div class="h-desc">Infinity pool over de baai, spa, eigen strand. Eén nacht — maximaal genieten na een lange dag.</div>
+            <div class="h-desc">Infinity pool over de baai, spa, eigen strand. Eén nacht — maximaal genieten.</div>
             <div class="h-price">~€180 / kamer / nacht</div>
             <div class="h-hint">Bekijk op Booking.com →</div>
           </div>
@@ -692,24 +680,23 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">4–6</div></div>
     <div>
       <h3 class="day-loc">Tambopata — <em>Drie Nachten Amazone</em></h3>
-      <p class="day-desc">Een uur vliegen naar Puerto Maldonado, dan een uur per boot stroomopwaarts. Kaiman spotten 's nachts per kano, macaw clay lick bij zonsopkomst (honderden papegaaien tegelijk op de kleirotsen), nachtwandeling met gids. November: alles groener, dieren actiever, lodge bijna leeg.</p>
+      <p class="day-desc">Een uur vliegen naar Puerto Maldonado, dan een uur per boot stroomopwaarts. Kaiman spotten 's nachts per kano, macaw clay lick bij zonsopkomst (honderden papegaaien tegelijk), nachtwandeling met gids. November: alles groener, dieren actiever, lodge bijna leeg.</p>
       <div class="day-tags"><span class="tag fl">✈ Lima → Puerto Maldonado ~€80 p.p.</span><span class="tag wi">Kaiman &amp; macaws · nachtwandeling</span></div>
-      <div class="photo-row three">
+      <div class="photo-row two">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=700&q=80&fit=crop&auto=format" alt="Amazone rivier jungle Peru" loading="lazy">
+          <img src="https://travelperuagency.com/wp-content/uploads/2024/08/Tambopata-Travel-Peru.webp" alt="Tambopata jungle rivier" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Tambopata — Amazone rivier</div><div class="ph-title">Per boot de jungle in — één van de meest biodiverse plekken op aarde</div><div class="ph-sub">Kaiman · Macaws · Aapjes · Anaconda's</div></div>
+          <div class="ph-cap"><div class="ph-tag">Tambopata — Amazone</div><div class="ph-title">Per boot de jungle in — één van de meest biodiverse plekken op aarde</div><div class="ph-sub">Kaiman · Macaws · Aapjes · Anaconda's</div></div>
         </div>
-        <div class="ph bare">
-          <img src="https://images.unsplash.com/photo-1551085254-e96b210db58a?w=500&q=80&fit=crop&auto=format" alt="Jungle vogel papegaai" loading="lazy">
-        </div>
-        <div class="ph bare">
-          <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=500&q=80&fit=crop&auto=format" alt="Jungle nacht kaiman" loading="lazy">
+        <div class="ph">
+          <img src="https://manuwildlifeperu.com/wp-content/uploads/2025/05/tambopata-jungle-tours-treehouse-inn.webp" alt="Tambopata jungle lodge" loading="lazy">
+          <div class="ph-overlay"></div>
+          <div class="ph-cap"><div class="ph-tag">Tambopata — Jungle lodge</div><div class="ph-title">Slapen middenin het regenwoud op de oever van de Madre de Dios</div></div>
         </div>
       </div>
       <a class="hotel-card" href="https://www.booking.com/hotel/pe/inkaterra-reserva-amazonica.html" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=440&q=80&fit=crop&auto=format" alt="Inkaterra Reserva Amazonica lodge" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://travelperuagency.com/wp-content/uploads/2024/08/Tambopata-Travel-Peru.webp" alt="Inkaterra Amazonica" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Tambopata · 3 nachten</div>
             <div class="h-name">Inkaterra Reserva Amazónica</div>
@@ -727,28 +714,28 @@ footer p{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(-
     <div><div class="dn-lbl">Dag</div><div class="dn-val">7–8</div></div>
     <div>
       <h3 class="day-loc">Titicaca — <em>Het Hoogste Meer ter Wereld</em></h3>
-      <p class="day-desc">3.800 meter hoogte, diepblauw water tot de horizon. Op het meer drijven eilanden van riet gebouwd door de Uros — een gemeenschap die al eeuwen op het water leeft. Dagtrip naar Taquile eiland.</p>
+      <p class="day-desc">3.800 meter hoogte, diepblauw water tot de horizon. Op het meer drijven eilanden van riet gebouwd door de Uros. Dagtrip naar Taquile eiland. Avond terug naar de lodge — één van de meest bijzondere hotellocaties ter wereld.</p>
       <div class="day-tags"><span class="tag fl">✈ Puerto Maldonado → Juliaca ~€90 p.p.</span><span class="tag">Uros eilanden</span><span class="tag">Taquile dagtrip</span></div>
       <div class="photo-row two">
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1574088803163-b3b575d0d6c8?w=700&q=80&fit=crop&auto=format" alt="Titicaca meer blauw" loading="lazy">
+          <img src="https://www.naarperu.nl/wp-content/uploads/2020/01/post-puno-luchtfoto.jpg" alt="Titicaca meer luchtfoto Puno" loading="lazy">
           <div class="ph-overlay"></div>
           <div class="ph-cap"><div class="ph-tag">Titicaca — 3.800m hoogte</div><div class="ph-title">Het hoogste bevaarbare meer ter wereld — diepblauw water tot de horizon</div><div class="ph-sub">Uros eilanden · Taquile dagtrip</div></div>
         </div>
         <div class="ph">
-          <img src="https://images.unsplash.com/photo-1567861718626-4a2d42bdb9c2?w=700&q=80&fit=crop&auto=format" alt="Uros drijvende eilanden" loading="lazy">
+          <img src="https://www.machutravelperu.com/wp-content/uploads/2023/01/where-is-lake-titicaca-uros-located.webp" alt="Uros eilanden Titicaca" loading="lazy">
           <div class="ph-overlay"></div>
-          <div class="ph-cap"><div class="ph-tag">Uros eilanden</div><div class="ph-title">Drijvende eilanden van riet — mensen wonen hier al eeuwen</div></div>
+          <div class="ph-cap"><div class="ph-tag">Uros eilanden</div><div class="ph-title">Drijvende eilanden van riet — bewoners leven hier al eeuwen</div></div>
         </div>
       </div>
       <a class="hotel-card" href="https://www.booking.com/hotel/pe/titilaka.html" target="_blank" rel="noopener">
         <div class="hotel-inner">
-          <div class="hotel-img"><img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=440&q=80&fit=crop&auto=format" alt="Titilaka Lodge Titicaca" loading="lazy"></div>
+          <div class="hotel-img"><img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/796766106.jpg?k=9da677f299d39cb2575c7da49b34061bfeb9c481b4e0165835562d4176d0fa0c&o=" alt="Titilaka Lodge" loading="lazy"></div>
           <div class="hotel-info">
             <div class="h-eyebrow">Verblijf · Titicaca · 2 nachten</div>
             <div class="h-name">Titilaka Lodge</div>
             <div class="h-stars">★★★★★</div>
-            <div class="h-desc">Slechts 18 kamers, all-inclusive, eigen boot op het meer, floor-to-ceiling ramen over het water. Een van de meest bijzondere hotellocaties van Zuid-Amerika.</div>
+            <div class="h-desc">Slechts 18 kamers, all-inclusive, eigen boot op het meer, floor-to-ceiling ramen over het water.</div>
             <div class="h-price">~€380 / kamer / nacht (all-inclusive)</div>
             <div class="h-hint">Bekijk op Booking.com →</div>
           </div>
